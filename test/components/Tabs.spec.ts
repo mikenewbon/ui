@@ -7,6 +7,7 @@ import theme from '#build/ui/tabs'
 
 describe('Tabs', () => {
   const variants = Object.keys(theme.variants.variant) as any
+  const listVariants = Object.keys(theme.variants.listVariant) as any
   const sizes = Object.keys(theme.variants.size) as any
 
   const items = [{
@@ -41,6 +42,8 @@ describe('Tabs', () => {
     ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size } }]),
     ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { ...props, variant } }]),
     ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { ...props, variant, color: 'neutral' } }]),
+    ...listVariants.map((listVariant: string) => [`with listVariant ${listVariant}`, { props: { ...props, listVariant } }]),
+    ...listVariants.map((listVariant: string) => [`with link variant listVariant ${listVariant}`, { props: { ...props, variant: 'link', listVariant } }]),
     ['without content', { props: { ...props, content: false } }],
     ['with unmountOnHide', { props: { ...props, unmountOnHide: false } }],
     ['with as', { props: { ...props, as: 'section' } }],

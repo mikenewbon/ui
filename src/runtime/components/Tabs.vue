@@ -50,9 +50,15 @@ export interface TabsProps<T extends TabsItem = TabsItem> extends Pick<TabsRootP
    */
   color?: Tabs['variants']['color']
   /**
-   * @defaultValue 'pill'
+   * @defaultValue 'solid'
    */
   variant?: Tabs['variants']['variant']
+  /**
+   * The variant of the list. Always uses neutral shades, unlike the indicator which follows `color`.
+   * With the `link` variant, it styles the active tab instead of the list.
+   * @defaultValue 'soft'
+   */
+  listVariant?: Tabs['variants']['listVariant']
   /**
    * @defaultValue 'md'
    */
@@ -130,6 +136,7 @@ const rootProps = useForwardProps(reactivePick(props, 'as', 'unmountOnHide'), em
 const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.tabs || {}) })({
   color: props.color,
   variant: props.variant,
+  listVariant: props.listVariant,
   size: props.size,
   orientation: props.orientation
 }))

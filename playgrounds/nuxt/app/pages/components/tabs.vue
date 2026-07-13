@@ -3,12 +3,14 @@ import theme from '#build/ui/tabs'
 
 const colors = Object.keys(theme.variants.color)
 const variants = Object.keys(theme.variants.variant)
+const listVariants = Object.keys(theme.variants.listVariant)
 const orientations = Object.keys(theme.variants.orientation)
 const sizes = Object.keys(theme.variants.size)
 
 const attrs = reactive({
   color: [theme.defaultVariants.color],
   variant: [theme.defaultVariants.variant],
+  listVariant: [theme.defaultVariants.listVariant],
   size: [theme.defaultVariants.size]
 })
 
@@ -37,6 +39,7 @@ const items = [{
   <Navbar>
     <USelect v-model="attrs.color" :items="colors" placeholder="Color" multiple />
     <USelect v-model="attrs.variant" :items="variants" placeholder="Variant" multiple />
+    <USelect v-model="attrs.listVariant" :items="listVariants" placeholder="List variant" multiple />
     <USelect v-model="attrs.size" :items="sizes" placeholder="Size" multiple />
     <USelect v-model="orientation" :items="orientations" placeholder="Orientation" />
   </Navbar>

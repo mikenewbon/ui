@@ -144,7 +144,9 @@ props:
 
 ### Variant
 
-Use the `variant` prop to change the variant of the Tabs.
+Use the `variant` prop to change the variant of the Tabs. Defaults to `solid`.
+
+The `solid`, `soft`, `subtle` and `outline` variants render as pills and change the style of the indicator based on the `color` prop, while the `link` variant renders a border.
 
 ::component-code
 ---
@@ -159,6 +161,32 @@ externalTypes:
 props:
   color: neutral
   variant: link
+  content: false
+  items:
+    - label: Account
+    - label: Password
+  class: 'w-full'
+---
+::
+
+### List Variant
+
+Use the `list-variant` prop to change the style of the list. Defaults to `soft`.
+
+Unlike the indicator, the list always uses neutral shades and is not affected by the `color` prop. Use `ghost` to remove the list styling entirely. When using the `link` variant, the list keeps its border and the list variant styles the active tab background instead.
+
+::component-code
+---
+ignore:
+  - content
+  - items
+  - class
+external:
+  - items
+externalTypes:
+  - TabsItem[]
+props:
+  listVariant: outline
   content: false
   items:
     - label: Account
@@ -183,7 +211,7 @@ externalTypes:
   - TabsItem[]
 props:
   size: md
-  variant: pill
+  variant: solid
   content: false
   items:
     - label: Account
@@ -208,7 +236,7 @@ externalTypes:
   - TabsItem[]
 props:
   orientation: vertical
-  variant: pill
+  variant: solid
   content: false
   items:
     - label: Account
